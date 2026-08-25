@@ -9,7 +9,7 @@ The Voting System Settings page provides a single global control: enabling or di
 
 ---
 
-## Reaching the settings page
+## Reaching the Settings Page
 
 Navigate to:
 
@@ -17,17 +17,17 @@ Navigate to:
 http://voting-system.lndo.site/admin/config/content/vs-core
 ```
 
-Or follow the path in the admin menu: **Configuration** > **Content** > **Voting System Settings**.
+Or follow the path in the admin menu: **Configuration** > **Content authoring** > **Voting System Settings**.
 
 ---
 
-## The settings form
+## The Settings Form
 
 The form contains a single option:
 
 **Voting enabled** — a checkbox that controls whether the voting API is active.
 
-![Settings form with voting enabled](screenshots/admin/03-settings-enabled.png)
+![Settings form with voting enabled](screenshots/admin/50-settings-form.png)
 
 | Checkbox state | API behaviour |
 |----------------|--------------|
@@ -38,12 +38,12 @@ The form contains a single option:
 
 ---
 
-## Disabling voting
+## Disabling Voting
 
 1. Navigate to the settings page.
 2. Uncheck **Voting enabled**.
 
-   ![Settings form with voting disabled](screenshots/admin/04-settings-disabled.png)
+   ![Settings form with voting disabled](screenshots/admin/51-settings-disabled.png)
 
 3. Click **Save configuration**.
 
@@ -58,7 +58,7 @@ After saving, any voter who calls the API will receive:
 
 ---
 
-## Re-enabling voting
+## Re-enabling Voting
 
 1. Navigate to the settings page.
 2. Check **Voting enabled**.
@@ -66,11 +66,11 @@ After saving, any voter who calls the API will receive:
 
 A green status message confirms the change was saved.
 
-![Settings form after saving](screenshots/admin/05-settings-saved.png)
+![Settings form after saving](screenshots/admin/52-settings-saved.png)
 
 ---
 
-## Common mistakes
+## Common Mistakes
 
 **I disabled voting but voters are still getting 200 responses.**
 
@@ -78,7 +78,7 @@ Drupal may have cached the config. Run `lando drush cr` to clear the cache, or n
 
 **The settings page returns "Access denied".**
 
-Your user account does not have the `administer voting` permission. Ask a site owner to assign the `Administrator` role or the specific `administer voting` permission to your account.
+Your user account does not have the `administer voting` permission. Ask a site owner to assign the `administer voting` permission to your account.
 
 **I cannot find the page in the admin menu.**
 
@@ -86,7 +86,8 @@ Ensure the `vs_core` module is enabled: go to **Administration > Extend** and se
 
 ---
 
-## Next steps
+## Next Steps
 
 - [Getting Started](admin/Getting-Started) — log in and navigate to the admin area.
+- [Manage Questions](admin/Manage-Questions) — create and manage voting questions.
 - [Endpoints Reference](developer/Endpoints) — full API reference including error responses.

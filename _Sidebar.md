@@ -8,4 +8,7 @@
 
 **Admin (Drupal Interface)**
 - [Getting Started](admin/Getting-Started)
+- [Manage Questions](admin/Manage-Questions)
+- [Manage Options](admin/Manage-Options)
+- [Manage Votes](admin/Manage-Votes)
 - [System Settings](admin/Settings)
