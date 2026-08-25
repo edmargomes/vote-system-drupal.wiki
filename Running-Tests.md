@@ -111,6 +111,20 @@ Tests live under `tests/src/Functional/Api/Integration/`:
 
 ---
 
+### Contract + Integration together — `lando test-functional`
+
+```bash
+lando test-functional
+```
+
+Runs the Contract and Integration suites in a single Drupal bootstrap, avoiding the overhead of two separate full installations. Use this when you need to validate both HTTP contracts and end-to-end flows at once. Equivalent to:
+
+```bash
+./vendor/bin/phpunit --testsuite=Contract,Integration
+```
+
+---
+
 ### All suites — `lando phpunit`
 
 ```bash
