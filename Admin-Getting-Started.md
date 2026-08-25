@@ -46,8 +46,8 @@ The `vs_core` module provides a full Drupal administration interface for managin
 
 ## Next steps
 
-- [Manage Questions](admin/Manage-Questions) — create, edit, and delete voting questions.
-- [Manage Options](admin/Manage-Options) — add and manage voting options.
-- [Manage Votes](admin/Manage-Votes) — view and bulk-delete votes.
-- [System Settings](admin/Settings) — enable or disable voting globally.
-- [Endpoints Reference](developer/Endpoints) — access results via the admin API endpoint.
+- [Manage Questions](Admin-Manage-Questions) — create, edit, and delete voting questions.
+- [Manage Options](Admin-Manage-Options) — add and manage voting options.
+- [Manage Votes](Admin-Manage-Votes) — view and bulk-delete votes.
+- [System Settings](Admin-Settings) — enable or disable voting globally.
+- [Endpoints Reference](Developer-Endpoints) — access results via the admin API endpoint.

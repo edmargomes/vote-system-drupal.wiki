@@ -1,6 +1,6 @@
 # Endpoints Reference
 
-Full reference for all REST API endpoints provided by the `vs_core` module. All endpoints require Basic Authentication (see [Authentication](developer/Authentication)).
+Full reference for all REST API endpoints provided by the `vs_core` module. All endpoints require Basic Authentication (see [Authentication](Developer-Authentication)).
 
 ## Base URL
 
@@ -357,6 +357,6 @@ Returned when the authenticated user does not have the `administer voting` permi
 
 ## Next steps
 
-- [Authentication](developer/Authentication) — how to set up credentials.
-- [Vote Flow](developer/Vote-Flow) — end-to-end flow with error paths explained.
-- [Service Layer](developer/Service-Layer) — how the services behind these endpoints work.
+- [Authentication](Developer-Authentication) — how to set up credentials.
+- [Vote Flow](Developer-Vote-Flow) — end-to-end flow with error paths explained.
+- [Service Layer](Developer-Service-Layer) — how the services behind these endpoints work.

@@ -5,7 +5,7 @@ This page explains how to create, view, edit, and delete voting questions using 
 ## Prerequisites
 
 - A Drupal user account with the `administer voting` permission.
-- You are already logged in (see [Getting Started](admin/Getting-Started)).
+- You are already logged in (see [Getting Started](Admin-Getting-Started)).
 
 ---
 
@@ -82,7 +82,7 @@ Unchecking **Active** on the edit form and saving deactivates the question witho
 
 ## Deleting a Question
 
-> **Important:** A question cannot be deleted if it has votes. You must first delete all votes via the [Votes page](admin/Manage-Votes), then delete the question.
+> **Important:** A question cannot be deleted if it has votes. You must first delete all votes via the [Votes page](Admin-Manage-Votes), then delete the question.
 
 1. On the questions list, click **Delete** in the Actions column for the question.
 2. A confirmation page appears. If the question has no votes, a **Delete** button is shown.
@@ -118,6 +118,6 @@ Clear the Drupal cache: run `lando drush cr` or go to **Administration > Configu
 
 ## Next Steps
 
-- [Manage Options](admin/Manage-Options) — add voting choices to a question.
-- [Manage Votes](admin/Manage-Votes) — view and delete votes for a question.
-- [System Settings](admin/Settings) — enable or disable voting globally.
+- [Manage Options](Admin-Manage-Options) — add voting choices to a question.
+- [Manage Votes](Admin-Manage-Votes) — view and delete votes for a question.
+- [System Settings](Admin-Settings) — enable or disable voting globally.

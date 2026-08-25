@@ -215,6 +215,6 @@ public function __construct(
 
 ## Next steps
 
-- [Entity Schema](developer/Entity-Schema) — the database tables these services query.
-- [Endpoints Reference](developer/Endpoints) — how services are used by API controllers.
-- [Vote Flow](developer/Vote-Flow) — the full request lifecycle.
+- [Entity Schema](Developer-Entity-Schema) — the database tables these services query.
+- [Endpoints Reference](Developer-Endpoints) — how services are used by API controllers.
+- [Vote Flow](Developer-Vote-Flow) — the full request lifecycle.

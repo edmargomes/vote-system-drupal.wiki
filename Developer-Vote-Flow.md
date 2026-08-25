@@ -6,7 +6,7 @@ This page describes the end-to-end lifecycle of casting a vote through the `vs_c
 
 - A Drupal user account with the `vote` permission.
 - At least one active `voting_question` entity with at least one `voting_option`.
-- Voting must be globally enabled (see [System Settings](admin/Settings)).
+- Voting must be globally enabled (see [System Settings](Admin-Settings)).
 
 ---
 
@@ -85,7 +85,7 @@ curl -u "myuser:mypassword" \
 }
 ```
 
-If the question's `show_results` flag is `true`, the response will also include a `results` array with current vote tallies. See [Endpoints Reference — POST /vote](developer/Endpoints) for the full schema.
+If the question's `show_results` flag is `true`, the response will also include a `results` array with current vote tallies. See [Endpoints Reference — POST /vote](Developer-Endpoints) for the full schema.
 
 ---
 
@@ -216,6 +216,6 @@ Use this ID to correlate client-side logs with Drupal watchdog entries.
 
 ## Next steps
 
-- [Endpoints Reference](developer/Endpoints) — complete response schemas and all status codes.
-- [Service Layer](developer/Service-Layer) — how `VotingService`, `QuestionService`, and `ResultService` work internally.
-- [System Settings](admin/Settings) — how to enable and disable voting.
+- [Endpoints Reference](Developer-Endpoints) — complete response schemas and all status codes.
+- [Service Layer](Developer-Service-Layer) — how `VotingService`, `QuestionService`, and `ResultService` work internally.
+- [System Settings](Admin-Settings) — how to enable and disable voting.

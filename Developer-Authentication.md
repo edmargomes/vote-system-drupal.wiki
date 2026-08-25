@@ -64,5 +64,5 @@ Where `bXl1c2VyOm15cGFzc3dvcmQ=` is the Base64 encoding of `myuser:mypassword`.
 
 ## Next steps
 
-- [Endpoints Reference](developer/Endpoints) — full list of routes and response schemas.
-- [Vote Flow](developer/Vote-Flow) — step-by-step sequence for casting a vote.
+- [Endpoints Reference](Developer-Endpoints) — full list of routes and response schemas.
+- [Vote Flow](Developer-Vote-Flow) — step-by-step sequence for casting a vote.

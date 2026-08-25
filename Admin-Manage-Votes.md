@@ -5,13 +5,13 @@ This page explains how to view all votes for a question and bulk-delete selected
 ## Prerequisites
 
 - A Drupal user account with the `administer voting` permission.
-- You are already logged in (see [Getting Started](admin/Getting-Started)).
+- You are already logged in (see [Getting Started](Admin-Getting-Started)).
 
 ---
 
 ## Navigating to the Votes Page
 
-From the [questions list](admin/Manage-Questions), click **Votes** in the Actions column for the question you want to inspect.
+From the [questions list](Admin-Manage-Questions), click **Votes** in the Actions column for the question you want to inspect.
 
 Alternatively, navigate directly to:
 
@@ -112,6 +112,6 @@ There is no bulk operation across questions. Navigate to each question's Votes p
 
 ## Next Steps
 
-- [Manage Questions](admin/Manage-Questions) — delete a question after its votes are cleared.
-- [Manage Options](admin/Manage-Options) — add and manage the voting choices.
-- [System Settings](admin/Settings) — disable voting globally to prevent new votes.
+- [Manage Questions](Admin-Manage-Questions) — delete a question after its votes are cleared.
+- [Manage Options](Admin-Manage-Options) — add and manage the voting choices.
+- [System Settings](Admin-Settings) — disable voting globally to prevent new votes.

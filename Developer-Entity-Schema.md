@@ -101,5 +101,5 @@ Each `voting_question` has zero or more `voting_option` records. Each `voting_vo
 
 ## Next steps
 
-- [Service Layer](developer/Service-Layer) — how services query these tables.
-- [Endpoints Reference](developer/Endpoints) — what is exposed publicly via the API.
+- [Service Layer](Developer-Service-Layer) — how services query these tables.
+- [Endpoints Reference](Developer-Endpoints) — what is exposed publicly via the API.

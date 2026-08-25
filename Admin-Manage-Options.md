@@ -5,8 +5,8 @@ This page explains how to add, edit, and delete voting options for a question. E
 ## Prerequisites
 
 - A Drupal user account with the `administer voting` permission.
-- At least one voting question already created (see [Manage Questions](admin/Manage-Questions)).
-- You are already logged in (see [Getting Started](admin/Getting-Started)).
+- At least one voting question already created (see [Manage Questions](Admin-Manage-Questions)).
+- You are already logged in (see [Getting Started](Admin-Getting-Started)).
 
 ---
 
@@ -20,13 +20,13 @@ Options belong to a specific question and are managed through URLs that include 
 | Edit an option | `/admin/content/voting-questions/{id}/options/{oid}/edit` |
 | Delete an option | `/admin/content/voting-questions/{id}/options/{oid}/delete` |
 
-The `{id}` is the question's database ID, visible in the Edit and Delete links on the [questions list](admin/Manage-Questions).
+The `{id}` is the question's database ID, visible in the Edit and Delete links on the [questions list](Admin-Manage-Questions).
 
 ---
 
 ## Adding an Option
 
-1. From the [questions list](admin/Manage-Questions), click **Edit** on the question you want to add options to.
+1. From the [questions list](Admin-Manage-Questions), click **Edit** on the question you want to add options to.
 
    Note the question ID in the URL: `/admin/content/voting-questions/{id}/edit`.
 
@@ -114,7 +114,7 @@ The uploaded file is stored permanently in `public://voting-options/`.
 
 2. Click **Delete** to permanently remove the option.
 
-> **Important:** Deleting an option does not automatically remove votes cast for that option. Handle vote cleanup via the [Manage Votes](admin/Manage-Votes) page before deleting an option that has received votes.
+> **Important:** Deleting an option does not automatically remove votes cast for that option. Handle vote cleanup via the [Manage Votes](Admin-Manage-Votes) page before deleting an option that has received votes.
 
 ---
 
@@ -133,6 +133,6 @@ Adjust the **Weight** values. Lower weight = higher position in the list.
 
 ## Next Steps
 
-- [Manage Questions](admin/Manage-Questions) — create and manage the parent question.
-- [Manage Votes](admin/Manage-Votes) — view and delete votes.
-- [Endpoints Reference](developer/Endpoints) — see how options appear in API responses.
+- [Manage Questions](Admin-Manage-Questions) — create and manage the parent question.
+- [Manage Votes](Admin-Manage-Votes) — view and delete votes.
+- [Endpoints Reference](Developer-Endpoints) — see how options appear in API responses.

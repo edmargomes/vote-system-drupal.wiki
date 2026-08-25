@@ -5,7 +5,7 @@ The Voting System Settings page provides a single global control: enabling or di
 ## Prerequisites
 
 - A Drupal user account with the `administer voting` permission.
-- You are already logged in (see [Getting Started](admin/Getting-Started)).
+- You are already logged in (see [Getting Started](Admin-Getting-Started)).
 
 ---
 
@@ -88,6 +88,6 @@ Ensure the `vs_core` module is enabled: go to **Administration > Extend** and se
 
 ## Next Steps
 
-- [Getting Started](admin/Getting-Started) — log in and navigate to the admin area.
-- [Manage Questions](admin/Manage-Questions) — create and manage voting questions.
-- [Endpoints Reference](developer/Endpoints) — full API reference including error responses.
+- [Getting Started](Admin-Getting-Started) — log in and navigate to the admin area.
+- [Manage Questions](Admin-Manage-Questions) — create and manage voting questions.
+- [Endpoints Reference](Developer-Endpoints) — full API reference including error responses.
