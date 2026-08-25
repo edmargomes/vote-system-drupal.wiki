@@ -1,133 +1,132 @@
 # Manage Options
 
-This page explains how to add, edit, and delete voting options for a question. Each option represents one of the choices a voter can select.
+Options are the answer choices that voters can select (e.g., "Option A", "Option B", "Option C"). They are managed separately from the question itself, one at a time, via a dedicated URL that includes the parent question's ID.
+
+> **Important:** The question edit form does NOT have an embedded section for options. You must use the URL below to add each option individually after creating the question.
 
 ## Prerequisites
 
 - A Drupal user account with the `administer voting` permission.
 - At least one voting question already created (see [Manage Questions](Admin-Manage-Questions)).
-- You are already logged in (see [Getting Started](Admin-Getting-Started)).
 
 ---
 
-## Overview
+## Step 1 — Find the question ID
 
-Options belong to a specific question and are managed through URLs that include the parent question's ID:
+Navigate to the questions list:
 
-| Action | URL |
-|--------|-----|
-| Add an option | `/admin/content/voting-questions/{id}/options/add` |
-| Edit an option | `/admin/content/voting-questions/{id}/options/{oid}/edit` |
-| Delete an option | `/admin/content/voting-questions/{id}/options/{oid}/delete` |
+```
+http://voting-system.lndo.site/admin/content/voting-questions
+```
 
-The `{id}` is the question's database ID, visible in the Edit and Delete links on the [questions list](Admin-Manage-Questions).
+Click **Edit** on the question you want to add options to. The URL in your browser will look like:
 
----
+```
+/admin/content/voting-questions/3/edit
+```
 
-## Adding an Option
-
-1. From the [questions list](Admin-Manage-Questions), click **Edit** on the question you want to add options to.
-
-   Note the question ID in the URL: `/admin/content/voting-questions/{id}/edit`.
-
-2. Navigate to `/admin/content/voting-questions/{id}/options/add` (replace `{id}` with the actual ID).
-
-   The **Add Voting Option** form opens.
-
-   ![Empty Add Voting Option form](screenshots/admin/20-add-option-form.png)
-
-3. Fill in the form fields:
-
-   | Field | Required | Description |
-   |-------|----------|-------------|
-   | **Label** | Yes | The option text displayed to voters. Maximum 255 characters. |
-   | **Description** | No | Optional additional context for this option. |
-   | **Image** | No | Optional image associated with the option. Accepted formats: PNG, GIF, JPG, JPEG, WEBP. Uploaded to `public://voting-options/`. |
-   | **Weight** | Yes | Controls the display order. Lower numbers appear first. Defaults to `0`. |
-
-   ![Add Voting Option form with Python filled in](screenshots/admin/21-add-option-filled.png)
-
-4. Click **Save**.
-
-   Drupal redirects you to the question's edit form and shows a **"Voting option saved."** status message.
-
-   ![Question edit form after saving an option](screenshots/admin/22-question-edit-after-option1.png)
-
-5. Repeat for each additional option.
-
-   After adding multiple options, the question list shows the updated options count in the **Options** column.
-
-   ![Question list showing 3 options](screenshots/admin/13-questions-list-with-question.png)
-
-> **Note:** The **Label** field is required. Submitting without a label shows the error: *"Label field is required."*
+The number between `voting-questions/` and `/edit` is the question ID. In this example, the ID is **3**. Write it down — you will need it in the next step.
 
 ---
 
-## Ordering Options with Weight
+## Step 2 — Open the Add Option form
 
-The **Weight** field controls display order in API responses. Use it to arrange options intentionally:
+Navigate to:
 
-- Weight `0` — appears first.
-- Weight `1` — appears second.
-- Weight `2` — appears third.
-- Negative values appear before zero.
+```
+http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/add
+```
 
-When adding multiple options, assign sequential weights (`0`, `1`, `2`, …) to control the order voters see them.
+Replace `{id}` with the question ID from Step 1. For example, if the ID is 3:
 
----
+```
+http://voting-system.lndo.site/admin/content/voting-questions/3/options/add
+```
 
-## Adding an Image to an Option
-
-Images are optional and allow you to associate a visual with each voting choice (for example, a photo of a candidate or a product image).
-
-1. On the **Add Voting Option** or **Edit Voting Option** form, click **Choose File** in the Image field.
-2. Select a PNG, GIF, JPG, JPEG, or WEBP file from your computer.
-3. Click **Upload** to upload the file.
-4. Fill in the other fields and click **Save**.
-
-The uploaded file is stored permanently in `public://voting-options/`.
+The **Add Voting Option** form opens.
 
 ---
 
-## Editing an Option
+## Step 3 — Fill in the option fields
 
-1. Navigate to `/admin/content/voting-questions/{id}/options/{oid}/edit`.
+| Field | Required | Description |
+|-------|----------|-------------|
+| **Label** | Yes | The answer text shown to voters (e.g., "Python", "Option A"). Max 255 characters. |
+| **Description** | No | Optional extra context for this choice. |
+| **Image** | No | Optional image for this choice. Accepted formats: PNG, GIF, JPG, JPEG, WebP. |
+| **Weight** | Yes | Controls display order. Lower numbers appear first. Use `0`, `1`, `2`, … for sequential ordering. |
 
-   The **Edit Voting Option** form opens pre-populated with the current values.
+Click **Save**.
 
-   ![Edit Voting Option form with pre-populated values](screenshots/admin/24-edit-option-form.png)
-
-2. Update the fields as needed.
-3. Click **Save**.
-
-> **Security note:** The form validates that the option belongs to the question specified in the URL. Accessing option `{oid}` via a different question's URL returns `HTTP 404`, preventing IDOR (Insecure Direct Object Reference) attacks.
+Drupal redirects you to the question edit form and confirms **"Voting option saved."**
 
 ---
 
-## Deleting an Option
+## Step 4 — Repeat for each additional option
 
-1. Navigate to `/admin/content/voting-questions/{id}/options/{oid}/delete`.
+To add the next option, navigate to the same URL again:
 
-   A confirmation page appears.
+```
+http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/add
+```
 
-   ![Delete Voting Option confirmation](screenshots/admin/25-delete-option-confirm.png)
+Repeat Steps 2–3 for every choice you want to offer. For example, to create a question with four options, you will submit this form four times.
 
-2. Click **Delete** to permanently remove the option.
+---
 
-> **Important:** Deleting an option does not automatically remove votes cast for that option. Handle vote cleanup via the [Manage Votes](Admin-Manage-Votes) page before deleting an option that has received votes.
+## Editing an option
+
+To edit an existing option, you need both the question ID and the option ID. The option ID is visible in the edit link when you are on the question edit page.
+
+Navigate to:
+
+```
+http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/{oid}/edit
+```
+
+Update the fields and click **Save**.
+
+---
+
+## Deleting an option
+
+Navigate to:
+
+```
+http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/{oid}/delete
+```
+
+Confirm the deletion. The option is permanently removed.
+
+> **Note:** Deleting an option does not remove votes cast for it. Clear those votes first via [Manage Votes](Admin-Manage-Votes) if needed.
+
+---
+
+## Controlling option order
+
+The **Weight** field determines the order options appear in API responses. Assign sequential weights when adding options:
+
+| Weight | Position |
+|--------|----------|
+| `0` | First |
+| `1` | Second |
+| `2` | Third |
+| `3` | Fourth |
+
+Negative weights appear before zero. Options with the same weight have undefined order.
 
 ---
 
 ## Common Mistakes
 
+**I can't find where to add options on the question form.**
+The question form (Title, Description, Active, Show Results) does not include options. Options are added via a separate URL: `/admin/content/voting-questions/{id}/options/add`.
+
+**The URL returns 404.**
+The question ID is wrong. Go back to the questions list, click Edit on the correct question, and read the ID from the URL.
+
 **"Label field is required" validation error.**
-Enter a value in the Label field before saving.
-
-**Edit or Delete URL returns 404.**
-Either the option ID does not exist, or you are using the wrong question ID in the URL. Use the links from the question edit form to navigate to option management pages safely.
-
-**Options appear in the wrong order in API responses.**
-Adjust the **Weight** values. Lower weight = higher position in the list.
+Enter a value in the Label field. The form will not save without it.
 
 ---
 
@@ -135,4 +134,3 @@ Adjust the **Weight** values. Lower weight = higher position in the list.
 
 - [Manage Questions](Admin-Manage-Questions) — create and manage the parent question.
 - [Manage Votes](Admin-Manage-Votes) — view and delete votes.
-- [Endpoints Reference](Developer-Endpoints) — see how options appear in API responses.
