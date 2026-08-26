@@ -5,6 +5,7 @@
 - [Entity Schema](Developer-Entity-Schema)
 - [Service Layer](Developer-Service-Layer)
 - [Running Tests](Running-Tests)
+- [Using the Postman Collection](Using-the-Postman-Collection)
 
 **Admin (Drupal Interface)**
 - [Getting Started](Admin-Getting-Started)
