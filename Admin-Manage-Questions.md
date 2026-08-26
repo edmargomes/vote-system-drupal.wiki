@@ -17,7 +17,7 @@ The questions list is the main overview page for all voting questions. Navigate 
 http://voting-system.lndo.site/admin/content/voting-questions
 ```
 
-You can also reach it from the Drupal menu under **Content > Voting Questions** if your site has that menu link configured.
+You can also reach it from `/admin/content` by clicking the **Voting Questions** tab in the local task bar.
 
 The table shows each question's **Title**, **Status**, **Options** count, **Show Results** setting, **Created** date, and an **Actions** column with Edit, Delete, and Votes links.
 
@@ -44,6 +44,7 @@ The table shows each question's **Title**, **Status**, **Options** count, **Show
    | **Description** | No | Optional additional context for the question. |
    | **Active** | No | When checked, the question is active. Defaults to checked. |
    | **Show results to voters** | No | When checked, voters can see the current vote counts after voting. |
+   | **Closes at** | No | Optional date-time. When set, voting for this question is blocked after this date and time. Leave empty for no expiry. |
 
    ![Add Voting Question form filled with realistic data](screenshots/admin/12-add-question-filled.png)
 
@@ -62,12 +63,15 @@ The table shows each question's **Title**, **Status**, **Options** count, **Show
 
    The **Edit Voting Question** form opens pre-populated with the current values.
 
-   ![Edit Voting Question form with pre-populated values](screenshots/admin/23-question-with-options.png)
+   ![Edit Voting Question form with inline options section](screenshots/admin/23-question-edit-with-options.png)
 
-3. Update the fields as needed.
-4. Click **Save**.
+3. Update the main fields (Title, Description, Active, Show results to voters, Closes at) as needed.
+4. Below the main fields, the **Options** section is embedded directly in the form. You can add new options, edit existing option labels and descriptions, reorder options by dragging the row handle, and remove options — all without navigating away from this form.
+5. Click **Save** to save all changes (main fields and options) together.
 
 The changes are saved immediately. The question list shows the updated values.
+
+> **Note:** There is no separate URL for managing options. The inline Options section is the only supported interface for adding, editing, reordering, and removing options.
 
 ---
 
@@ -103,6 +107,14 @@ Unchecking **Active** on the edit form and saving deactivates the question witho
 
 ---
 
+## Viewing Results
+
+On the questions list, click **Results** in the Actions column for a question to see a bar-chart breakdown of votes per option. The results page shows each option's vote count and percentage, along with the total vote count for the question.
+
+See [Admin Results](Admin-Results) for the full description of the results page.
+
+---
+
 ## Common Mistakes
 
 **"Title field is required" validation error.**
@@ -118,6 +130,7 @@ Clear the Drupal cache: run `lando drush cr` or go to **Administration > Configu
 
 ## Next Steps
 
-- [Manage Options](Admin-Manage-Options) — add voting choices to a question.
+- [Manage Options](Admin-Manage-Options) — options are managed inline on the question edit form; see that page for details.
+- [Results](Admin-Results) — view vote breakdowns per question.
 - [Manage Votes](Admin-Manage-Votes) — view and delete votes for a question.
 - [System Settings](Admin-Settings) — enable or disable voting globally.

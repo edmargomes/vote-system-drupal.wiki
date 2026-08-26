@@ -26,6 +26,20 @@ Enter your username and password, then click **Log in**.
 
 ---
 
+## Step 2 — Navigate to Voting Questions
+
+After logging in, go to:
+
+```
+http://voting-system.lndo.site/admin/content
+```
+
+Click the **Voting Questions** tab in the local task bar at the top of the page. This tab is only visible to users with the `administer voting` permission.
+
+> **Note:** The tab takes you to `/admin/content/voting-questions`, the main list of all voting questions. You can also navigate there directly via that URL.
+
+---
+
 ## What you can manage from the admin area
 
 The `vs_core` module provides a full Drupal administration interface for managing all voting content.
@@ -37,17 +51,17 @@ The `vs_core` module provides a full Drupal administration interface for managin
 | Create a new question | `/admin/content/voting-questions/add` |
 | Edit a question | `/admin/content/voting-questions/{id}/edit` |
 | Delete a question | `/admin/content/voting-questions/{id}/delete` |
-| Add an option to a question | `/admin/content/voting-questions/{id}/options/add` |
-| Edit an option | `/admin/content/voting-questions/{id}/options/{oid}/edit` |
-| Delete an option | `/admin/content/voting-questions/{id}/options/{oid}/delete` |
+| Manage options inline | (no dedicated URL; done inside the question edit form) |
 | View and delete votes for a question | `/admin/content/voting-questions/{id}/votes` |
+| View vote results for a question | `/admin/content/voting-questions/{id}/results` |
 
 ---
 
 ## Next steps
 
 - [Manage Questions](Admin-Manage-Questions) — create, edit, and delete voting questions.
-- [Manage Options](Admin-Manage-Options) — add and manage voting options.
+- [Manage Options](Admin-Manage-Options) — add and manage voting options inline.
 - [Manage Votes](Admin-Manage-Votes) — view and bulk-delete votes.
+- [Results](Admin-Results) — view vote breakdowns per question.
 - [System Settings](Admin-Settings) — enable or disable voting globally.
 - [Endpoints Reference](Developer-Endpoints) — access results via the admin API endpoint.

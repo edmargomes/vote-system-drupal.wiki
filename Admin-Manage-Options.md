@@ -1,8 +1,6 @@
 # Manage Options
 
-Options are the answer choices that voters can select (e.g., "Option A", "Option B", "Option C"). They are managed separately from the question itself, one at a time, via a dedicated URL that includes the parent question's ID.
-
-> **Important:** The question edit form does NOT have an embedded section for options. You must use the URL below to add each option individually after creating the question.
+Options are the answer choices that voters can select (e.g., "Python", "JavaScript", "Option A"). They are managed inline on the question edit form — there is no separate "Add Option" URL for typical use.
 
 ## Prerequisites
 
@@ -11,122 +9,58 @@ Options are the answer choices that voters can select (e.g., "Option A", "Option
 
 ---
 
-## Step 1 — Find the question ID
+## Opening the Options section
 
-Navigate to the questions list:
-
-```
-http://voting-system.lndo.site/admin/content/voting-questions
-```
-
-Click **Edit** on the question you want to add options to. The URL in your browser will look like:
+Navigate to the question edit form:
 
 ```
-/admin/content/voting-questions/3/edit
+http://voting-system.lndo.site/admin/content/voting-questions/{id}/edit
 ```
 
-The number between `voting-questions/` and `/edit` is the question ID. In this example, the ID is **3**. Write it down — you will need it in the next step.
+Replace `{id}` with the integer question ID (visible in the URL when you click **Edit** on the questions list).
+
+Below the main fields (Title, Description, Active, Show results to voters, Closes at) there is an **Options** fieldset containing all current options for the question.
+
+![Question edit form showing the inline Options section](screenshots/admin/23-question-edit-with-options.png)
 
 ---
 
-## Step 2 — Open the Add Option form
+## Adding an option
 
-Navigate to:
+1. In the **Options** section, click **Add option**.
+2. A new row appears in the options table with **Label**, **Description**, and **Weight** fields.
+3. Fill in the **Label** (required) and optionally the **Description**.
+4. Click **Save** to save the question and its options together.
 
-```
-http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/add
-```
-
-Replace `{id}` with the question ID from Step 1. For example, if the ID is 3:
-
-```
-http://voting-system.lndo.site/admin/content/voting-questions/3/options/add
-```
-
-The **Add Voting Option** form opens.
-
----
-
-## Step 3 — Fill in the option fields
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| **Label** | Yes | The answer text shown to voters (e.g., "Python", "Option A"). Max 255 characters. |
-| **Description** | No | Optional extra context for this choice. |
-| **Image** | No | Optional image for this choice. Accepted formats: PNG, GIF, JPG, JPEG, WebP. |
-| **Weight** | Yes | Controls display order. Lower numbers appear first. Use `0`, `1`, `2`, … for sequential ordering. |
-
-Click **Save**.
-
-Drupal redirects you to the question edit form and confirms **"Voting option saved."**
-
----
-
-## Step 4 — Repeat for each additional option
-
-To add the next option, navigate to the same URL again:
-
-```
-http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/add
-```
-
-Repeat Steps 2–3 for every choice you want to offer. For example, to create a question with four options, you will submit this form four times.
+> **Note:** You can click **Add option** multiple times before saving to add several options at once.
 
 ---
 
 ## Editing an option
 
-To edit an existing option, you need both the question ID and the option ID. The option ID is visible in the edit link when you are on the question edit page.
-
-Navigate to:
-
-```
-http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/{oid}/edit
-```
-
-Update the fields and click **Save**.
+On the question edit form, locate the option row you want to update. Edit the **Label** or **Description** fields inline, then click **Save**.
 
 ---
 
-## Deleting an option
+## Reordering options
 
-Navigate to:
+Drag the handle at the left edge of each option row to change the display order. The **Weight** column updates automatically as you drag. Click **Save** to persist the new order.
 
-```
-http://voting-system.lndo.site/admin/content/voting-questions/{id}/options/{oid}/delete
-```
-
-Confirm the deletion. The option is permanently removed.
-
-> **Note:** Deleting an option does not remove votes cast for it. Clear those votes first via [Manage Votes](Admin-Manage-Votes) if needed.
+Options are displayed to voters in ascending weight order (lowest weight first).
 
 ---
 
-## Controlling option order
+## Removing an option
 
-The **Weight** field determines the order options appear in API responses. Assign sequential weights when adding options:
+Click **Remove** on the option row, then click **Save**.
 
-| Weight | Position |
-|--------|----------|
-| `0` | First |
-| `1` | Second |
-| `2` | Third |
-| `3` | Fourth |
-
-Negative weights appear before zero. Options with the same weight have undefined order.
+> **Important:** If the option has existing votes, removal is blocked with an error message: *"This option cannot be deleted because it has existing votes. Delete the votes first."* Go to the [Votes page](Admin-Manage-Votes) and delete the relevant votes, then return to remove the option.
 
 ---
 
-## Common Mistakes
+## Note on legacy URLs
 
-**I can't find where to add options on the question form.**
-The question form (Title, Description, Active, Show Results) does not include options. Options are added via a separate URL: `/admin/content/voting-questions/{id}/options/add`.
-
-**The URL returns 404.**
-The question ID is wrong. Go back to the questions list, click Edit on the correct question, and read the ID from the URL.
-
-**"Label field is required" validation error.**
-Enter a value in the Label field. The form will not save without it.
+The routes `/admin/content/voting-questions/{id}/options/add`, `.../options/{oid}/edit`, and `.../options/{oid}/delete` still exist in the routing table as internal implementation details. They should not be used manually. Use the inline Options section on the question edit form instead.
 
 ---
 

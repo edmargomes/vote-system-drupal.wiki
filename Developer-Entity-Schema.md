@@ -18,7 +18,8 @@ Represents a poll. A question must be active (`status = 1`) to appear in the pub
 | `description` | `text_long` | `description__value`, `description__format` | no | Optional long text with text format. |
 | `status` | `boolean` | `status` | yes | `1` = active (visible in API), `0` = inactive. Defaults to `1`. |
 | `show_results` | `boolean` | `show_results` | yes | When `1`, the POST /vote response includes the current results. Defaults to `0`. |
-| `uid` | `entity_reference` → `user` | `uid` | yes | Author. Default value set by `vs_core_voting_question_uid_default()` in `vs_core.module`. |
+| `closes_at` | `timestamp` | `closes_at` | no | Optional Unix timestamp. When set, `VotingQuestion::isOpen()` returns `FALSE` after this time. The `listActive()` service method filters out questions past this timestamp. |
+| `uid` | `entity_reference` → `user` | `uid` | yes | Author. Set from current user on create. |
 | `created` | `created` | `created` | auto | Unix timestamp, set on insert. |
 | `changed` | `changed` | `changed` | auto | Unix timestamp, updated on save. |
 

@@ -12,4 +12,6 @@
 - [Manage Questions](Admin-Manage-Questions)
 - [Manage Options](Admin-Manage-Options)
 - [Manage Votes](Admin-Manage-Votes)
+- [Results](Admin-Results)
+- [CMS Vote Flow](Admin-CMS-Vote-Flow)
 - [System Settings](Admin-Settings)

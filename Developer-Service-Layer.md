@@ -53,6 +53,14 @@ try {
 
 **Throws:** `Drupal\vs_core\Exception\DuplicateVoteException`
 
+#### `hasVoted(AccountInterface $user, VotingQuestionInterface $question): bool`
+
+Returns `TRUE` if a vote row exists for the given user and question. Used by the CMS controller to show the "Voted" badge on the question list and to suppress the vote form on the detail page.
+
+#### `getUserVote(AccountInterface $user, VotingQuestionInterface $question): ?VotingOptionInterface`
+
+Loads the `VotingOption` that the user selected for this question. Returns `NULL` if no vote exists. Used by the CMS detail page to display the voted option label.
+
 ---
 
 ## vs_core.question — QuestionService
@@ -84,6 +92,10 @@ Returns all `voting_option` entities referencing the given question, ordered by 
 #### `findOptionByUuid(string $uuid): ?VotingOptionInterface`
 
 Loads a `voting_option` by UUID. Returns `NULL` if not found. Does not check the parent question — cross-question validation is done in the controller.
+
+#### `isOpen(VotingQuestionInterface $question): bool`
+
+Returns `TRUE` if the question is active (`status = 1`) and either has no `closes_at` or `closes_at` is in the future (evaluated using `TimeInterface`, making it testable without mocking `time()`). Used by the CMS controller to suppress the vote form when a question has expired.
 
 ---
 
