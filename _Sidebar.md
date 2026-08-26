@@ -10,6 +10,7 @@
 
 **Admin (Drupal Interface)**
 - [Getting Started](Admin-Getting-Started)
+- [Managing Users](Admin-Manage-Users)
 - [Manage Questions](Admin-Manage-Questions)
 - [Manage Options](Admin-Manage-Options)
 - [Manage Votes](Admin-Manage-Votes)

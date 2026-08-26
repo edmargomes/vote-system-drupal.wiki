@@ -46,6 +46,7 @@ The `vs_core` module provides a full Drupal administration interface for managin
 
 | Task | Location |
 |------|----------|
+| Manage user accounts and approvals | `/admin/people` — see [Managing Users](Admin-Manage-Users) |
 | Enable or disable voting globally | `/admin/config/content/vs-core` |
 | List all voting questions | `/admin/content/voting-questions` |
 | Create a new question | `/admin/content/voting-questions/add` |
