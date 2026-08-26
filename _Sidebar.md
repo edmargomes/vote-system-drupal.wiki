@@ -6,6 +6,7 @@
 - [Service Layer](Developer-Service-Layer)
 - [Running Tests](Running-Tests)
 - [Using the Postman Collection](Using-the-Postman-Collection)
+- [Load Testing](Developer-Load-Testing)
 
 **Admin (Drupal Interface)**
 - [Getting Started](Admin-Getting-Started)
