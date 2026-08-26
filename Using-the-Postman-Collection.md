@@ -25,14 +25,26 @@ Every endpoint in this module uses HTTP Basic authentication. There is no token 
 
 The collection stores the Base64-encoded credential strings in two collection variables: `user_credentials` (for regular vote endpoints) and `admin_credentials` (for the Admin folder). You fill these once, and every request uses them automatically.
 
-## Step 1 — Import the collection
+## Step 1 — Import the collection and environment
+
+Two files are available in the `docs/` folder. Import **both** at once:
+
+| File | Purpose |
+|---|---|
+| `docs/voting-system.postman_collection.json` | All 12 API requests with embedded test scripts |
+| `docs/voting-system.postman_environment.json` | Environment variables — `base_url` pre-filled, credentials and UUIDs left blank for you to fill |
+
+**How to import:**
 
 1. Open Postman.
 2. Click **File → Import** (or press `Ctrl+O` / `Cmd+O`).
-3. Select or drag `docs/voting-system.postman_collection.json` from the project root.
-4. Postman creates a collection named **Voting System API**.
+3. Select (or drag) both JSON files at the same time.
+4. Postman creates a collection named **Voting System API** and an environment named **Voting System — Lando (Local)**.
+5. In the top-right environment selector, choose **Voting System — Lando (Local)** as the active environment.
 
-No workspace or account is required. The collection and all its variables are self-contained in the JSON file.
+> **Why a separate environment file?** Environment variables in Postman are kept separate from the collection, so you can share the collection (with `REPLACE-*` placeholders) without leaking real credentials. The environment file ships with `base_url` pre-filled (`http://voting-system.lndo.site`) and blank slots for everything else — fill them locally and they stay on your machine.
+
+No workspace or account is required for local use.
 
 ## Step 2 — Identify or create Drupal users
 
@@ -65,14 +77,15 @@ echo -n "admin_voting:my_admin_pass" | base64
 
 Keep both output strings ready — you will paste them into Postman in the next step.
 
-## Step 4 — Set collection variables
+## Step 4 — Set environment variables
 
-1. Click the **Voting System API** collection in the sidebar.
-2. Open the **Variables** tab.
+1. Click the **Environments** icon in the left sidebar (or go to the top-right environment selector → **Edit**).
+2. Select **Voting System — Lando (Local)**.
 3. Paste the Base64 string for the regular user into the **Current Value** column of `user_credentials`.
 4. Paste the Base64 string for the admin user into **Current Value** of `admin_credentials`.
+5. Click **Save**.
 
-> **Important:** Always fill the **Current Value** column, not the **Initial Value**. Postman does not send Initial Values to collaborators — Current Values are local to your Postman installation and never synced.
+> **Important:** Always fill the **Current Value** column, not the **Initial Value**. Current Values are local to your machine and never synced or committed. Initial Values would be exported if you share the environment file, so leave them blank for credentials.
 
 ## Step 5 — Fill UUID variables
 
@@ -80,7 +93,7 @@ The endpoints use UUIDs, not integer IDs. Navigate to `/admin/content/voting-que
 
 ![Voting questions admin list showing question UUIDs](screenshots/api/postman-voting-questions.png)
 
-Copy the relevant values and paste them into the collection Variables tab:
+Copy the relevant values and paste them into the **Voting System — Lando (Local)** environment (not the collection Variables tab):
 
 | Variable | Where to find it |
 |---|---|
