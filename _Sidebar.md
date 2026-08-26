@@ -1,4 +1,5 @@
 **Developer (API)**
+- [Local Setup](Developer-Setup)
 - [Authentication](Developer-Authentication)
 - [Endpoints Reference](Developer-Endpoints)
 - [Vote Flow](Developer-Vote-Flow)
