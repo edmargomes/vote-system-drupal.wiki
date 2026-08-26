@@ -19,6 +19,10 @@ http://voting-system.lndo.site/admin/content/voting-questions
 
 You can also reach it from `/admin/content` by clicking the **Voting Questions** tab in the local task bar.
 
+At the top of the list page there is a primary action button labelled **+ Add voting question**. Clicking it takes you directly to the add form at `/admin/content/voting-questions/add`.
+
+![Voting Questions list page showing the Add voting question button](screenshots/admin/question-list-with-add-button.png)
+
 The table shows each question's **Title**, **Status**, **Options** count, **Show Results** setting, **Created** date, and an **Actions** column with Edit, Delete, and Votes links.
 
 ![Questions list with one active question](screenshots/admin/13-questions-list-with-question.png)
@@ -30,7 +34,7 @@ The table shows each question's **Title**, **Status**, **Options** count, **Show
 ## Creating a Question
 
 1. Navigate to the questions list at `/admin/content/voting-questions`.
-2. Click **Add Voting Question**, or go directly to `/admin/content/voting-questions/add`.
+2. Click the **+ Add voting question** button at the top of the list, or go directly to `/admin/content/voting-questions/add`.
 
    The **Add Voting Question** form opens.
 

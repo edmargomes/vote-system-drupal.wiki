@@ -36,7 +36,7 @@ http://voting-system.lndo.site/admin/content
 
 Click the **Voting Questions** tab in the local task bar at the top of the page. This tab is only visible to users with the `administer voting` permission.
 
-> **Note:** The tab takes you to `/admin/content/voting-questions`, the main list of all voting questions. You can also navigate there directly via that URL.
+> **Note:** The tab takes you to `/admin/content/voting-questions`, the main list of all voting questions. You can also navigate there directly via that URL. The list page includes an **+ Add voting question** button at the top, which takes you straight to the question creation form.
 
 ---
 
